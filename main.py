@@ -5,11 +5,9 @@ import json
 import pandas as pd
 import matplotlib.pyplot as plt
 
-
 # File names
 JSON_FILE = "students.json"
 CSV_FILE = "students.csv"
-
 
 # Lambda function
 calculate_average = lambda total, count: total / count
@@ -560,19 +558,111 @@ def student_study_hours_line_chart(students):
     plt.show()
 
 
+def student_study_hours_bar_chart(students):
+    # Read JSON file
+    df = pd.read_json("students.json")
+    # Select required columns
+    df = df[["name", "total_hours"]]
+    # Remove missing values
+    df = df.dropna(subset=["name", "total_hours"])
+    # Create bar chart
+    ax = df.plot(x="name",
+                 y="total_hours",
+                 kind="bar",
+                 color="skyblue",
+                 edgecolor="black",
+                 legend=False)
+
+    plt.title("Student Study Hours")
+    plt.xlabel("Student Names")
+    plt.ylabel("Total Study Hours")
+    # Display values above bars
+    for bar in ax.patches:
+        height = bar.get_height()
+        ax.text(bar.get_x() + bar.get_width() / 2,
+                height,
+                str(height),
+                ha="center",
+                va="bottom")
+    plt.grid(axis="y")
+    plt.tight_layout()
+    plt.show()
+
+
+def pie_chart(students):
+    names = []
+    study_hours = []
+    for student in students:
+        if student.total_hours is not None and student.total_hours > 0:
+            names.append(student.name)
+            study_hours.append(student.total_hours)
+    if len(study_hours) == 0:
+        print("No study hour data available!")
+        return
+
+    plt.figure(figsize=(7, 7))
+    plt.pie(
+        study_hours,
+        labels=names,
+        autopct='%1.1f%%',
+        startangle=90
+    )
+    plt.title("Student-wise Study Hours Distribution")
+    plt.show()
+
+
+def student_study_hours_histogram(students):
+    study_hours = []
+    for student in students:
+        if student.total_hours is not None:
+            study_hours.append(student.total_hours)
+    if len(study_hours) == 0:
+        print("No study hour data available!")
+        return
+    plt.figure(figsize=(8, 5))
+    plt.hist(study_hours, bins=5, edgecolor='black')
+    plt.title("Student Study Hours Distribution")
+    plt.xlabel("Study Hours")
+    plt.ylabel("Number of Students")
+
+    plt.grid(axis='y')
+
+    plt.show()
+
+
 # Data Visualization submenu
 def data_visualization_menu(students):
     while True:
         print("\n--- DATA VISUALIZATION ---")
         print("1. Student Study Hours - Line Chart")
-        print("2. Back to Main Menu")
+        print("2. Display Student Study Hours - Bar Chart")
+        print("3.Display Student study Hours - pie chart")
+        print("4.Display Student Study Hours - histogram chart")
+        print("5.Back to Main Menu")
 
         choice = input("\nEnter your choice: ").strip()
 
         if choice == "1":
             student_study_hours_line_chart(students)
         elif choice == "2":
+            student_study_hours_bar_chart(students)
+
+        elif choice == "3":
+
+            pie_chart(students)
+        elif choice == "4":
+            student_study_hours_histogram(students)
+
+
+
+        elif choice == "5":
             break
+
+
+
+
+
+
         else:
             print("Invalid choice! Please select 1 or 2.")
 
