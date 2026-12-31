@@ -1,0 +1,50 @@
+[
+    {
+        "transaction_id": 1,
+        "date": "2026-01-03",
+        "transaction_type": "income",
+        "category": "Salary",
+        "amount": 30000,
+        "description": "Monthly salary"
+    },
+    {
+        "transaction_id": 2,
+        "date": "2026-01-05",
+        "transaction_type": "expense",
+        "category": "Food",
+        "amount": 2500,
+        "description": "Groceries"
+    },
+    {
+        "transaction_id": 3,
+        "date": "2026-01-08",
+        "transaction_type": "expense",
+        "category": "Transport",
+        "amount": 1000,
+        "description": "Travel"
+    },
+    {
+        "transaction_id": 4,
+        "date": "2026-01-12",
+        "transaction_type": "expense",
+        "category": "Rent",
+        "amount": 8000,
+        "description": "House rent"
+    },
+    {
+        "transaction_id": 5,
+        "date": "2026-01-18",
+        "transaction_type": "expense",
+        "category": "Food",
+        "amount": 1500,
+        "description": "Restaurant"
+    },
+    {
+        "transaction_id": 6,
+        "date": "2026-01-25",
+        "transaction_type": "income",
+        "category": "Freelance",
+        "amount": 5000,
+        "description": "Project"
+    }
+]

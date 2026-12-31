@@ -1,0 +1,7 @@
+transaction_id,date,transaction_type,category,amount,description
+1,2026-01-03,income,Salary,30000,Monthly salary
+2,2026-01-05,expense,Food,2500,Groceries
+3,2026-01-08,expense,Transport,1000,Travel
+4,2026-01-12,expense,Rent,8000,House rent
+5,2026-01-18,expense,Food,1500,Restaurant
+6,2026-01-25,income,Freelance,5000,Project
